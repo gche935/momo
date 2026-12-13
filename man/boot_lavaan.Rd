@@ -23,9 +23,10 @@ Generate lavaan parameters with labels using Bootstrapping.
 
 ## -- Example -- ##
 
-# lavaan object is "est_lavaan" & output object is mcObject
+# lavaan object is "est_lavaan" & output object is momoSamples
 
-mcObject <- boot_lavaan(est_lavaan, B = 2, speed="normal")
+momoSamples <- boot_lavaan(est_lavaan, B = 2, speed="normal")
 
 
 }
+\keyword{internal}

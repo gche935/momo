@@ -5,7 +5,7 @@
 \title{Generate Johnson-Neyman Figure from momo.resample object}
 \usage{
 momo.JNplot(
-  momoObject,
+  momo.samples,
   ci = "bc",
   min_z = -3,
   max_z = 3,
@@ -17,7 +17,7 @@ momo.JNplot(
 )
 }
 \arguments{
-\item{momoObject}{momo.resample object (output from momo.resample).}
+\item{momo.samples}{momo.resample object (output from momo.resample).}
 
 \item{min_z}{minimum values of moderator Z on the graph.}
 
@@ -43,8 +43,8 @@ Generate Johnson-Neyman Figure from momo.resample object with percentile confien
 
 ## -- Example -- ##
 
-# momoObject is momoObject & output momo.JNplot object is JN_figure
+# momo.samples is momoSamples & output momo.JNplot object is JN_figure
 
-JN_figure <- momo.JNplot(mcObject)
+JN_figure <- momo.JNplot(momoSamples)
 
 }

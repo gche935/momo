@@ -21,9 +21,10 @@ Generate lavaan parameters with labels using Monte Carlo simulation.
 
 ## -- Example -- ##
 
-# lavaan object is "est_lavaan" & output object is mcObject
+# lavaan object is "est_lavaan" & output object is momoSamples
 
-mcObject <- sim_lavaan(est_lavaan, S=5)
+momoSamples <- sim_lavaan(est_lavaan, S=5)
 
 
 }
+\keyword{internal}

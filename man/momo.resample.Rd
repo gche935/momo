@@ -25,8 +25,8 @@ Generate resampled labeled parameters from modsem or lavaan outputs using Monte 
 
 ## -- Example -- ##
 
-# modsem object is "est_lms" & output object is mcObject
+# modsem object is "est_lms" & output object is momoSamples
 
-mcObject <- momo.resample(est_lms, S.no=5)
+momoSamples <- momo.resample(est_lms, S.no=5)
 
 }

@@ -5,7 +5,7 @@
 \title{Generate Confidence Intervals of Moderated Mediation from momo.resample object}
 \usage{
 momo.ci(
-  mcmc.object,
+  momo.samples,
   Z = "NA",
   W = "NA",
   varZ = "NA",
@@ -29,7 +29,7 @@ momo.ci(
 )
 }
 \arguments{
-\item{mcmc.object}{momo.resample object (output from momo.resample).}
+\item{momo.samples}{momo.resample object (output from momo.resample).}
 
 \item{Z}{name of moderate Z.}
 
@@ -89,9 +89,9 @@ Generate confidence intervals of moderated-mediating effects from momo.resample 
 
 ## -- Example -- ##
 
-# momo.resample object is mcObject & output momo.ci object is momoObject
+# momo.resample object is momoSamples & output momo.ci object is momoObject
 
-momoObject <- momo.ci(mcObject, a1="a1", a2="a2", a3="a3a", z1="z1", Z="Autonomy", varZ="varAut")
+momoObject <- momo.ci(momoSamples, a1="a1", a2="a2", a3="a3a", z1="z1", Z="Autonomy", varZ="varAut")
 
 
 # Change 2-Way Figure Title and/or Axis Labels Afterwards

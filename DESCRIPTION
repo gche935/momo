@@ -9,7 +9,6 @@ License: GPL-3
 Encoding: UTF-8
 Depends: R (>= 3.5.1),
          future,
-        modsemTools,
          lavaan,
          parallel,
          doParallel,
@@ -20,7 +19,6 @@ Depends: R (>= 3.5.1),
          MplusAutomation
 Imports:
     future,
-    modsemTools,
     modsem,
     lavaan,
     parallel,

@@ -21,9 +21,10 @@ Generate modsem parameters with labels using Monte Carlo simulation.
 
 ## -- Example -- ##
 
-# modsem object is "est_lms" & output object is mcObject
+# modsem object is "est_lms" & output object is momoSamples
 
-mcObject <- sim_modsem(est_lms, S=5)
+momoSamples <- sim_modsem(est_lms, S=5)
 
 
 }
+\keyword{internal}

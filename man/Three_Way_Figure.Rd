@@ -27,11 +27,11 @@ Generate 3-way figure from momo.resample object.
 
 ## -- Example -- ##
 
-Three_Way_Figure(Hi.Z_Hi.W=-.0435, Hi.Z_Lo.W=-.0296, Lo.Z_Hi.W=-.0513, Lo.Z_Lo.W=.0320, stdX=1.50831) # Plot unstandardized Figure with Sub-Function
-p_USint3 <- p_int + 
+Three_Way_Figure(Hi.Z_Hi.W=-.0435, Hi.Z_Lo.W=-.0296, Lo.Z_Hi.W=-.0513, Lo.Z_Lo.W=.0320, stdX=1.50831)
+p_USint3 <- p_int +
           ggplot2::ggtitle("Unstandardized Moderated-Mediating Effects") +
           theme(plot.title = element_text(hjust = 0.5)) +
-          labs(x = "X-axis Label", y = "Mediating Effects of X on Y through M") 
+          labs(x = "X-axis Label", y = "Mediating Effects of X on Y through M")
 print(p_USint3) # show p_USint3
 ggplot2::ggsave("3-Way Unstandardized Interaction Figure.png", width = 22.86, height = 16.51, units = "cm")
 # Figure p_USint is saved as '3-Way Unstandardized Interaction Figure.png'

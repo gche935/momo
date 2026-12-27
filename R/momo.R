@@ -39,9 +39,9 @@ options(max.print=10000)
 #'
 #' ## -- Example -- ##
 #'
-#' # modsem object is "est_lms" & output object is mcObject
+#' # modsem object is "est_lms" & output object is momoSamples
 #'
-#' mcObject <- momo.resample(est_lms, S.no=5)
+#' momoSamples <- momo.resample(est_lms, S.no=5)
 #'
 
 momo.resample <- function(object, S.no=5, B.no=0, B.speed="normal") {
@@ -84,14 +84,15 @@ momo.resample <- function(object, S.no=5, B.no=0, B.speed="normal") {
 #' @param S number of Monte Carlo simulation samples (in millions). For example, S=5 (default) generates 5,000,000 simulated samples.
 #'
 #' @return simulated parameters, estimated parameters and standardized parameters.
+#' @keywords internal
 #' @export
 #' @examples
 #'
 #' ## -- Example -- ##
 #'
-#' # modsem object is "est_lms" & output object is mcObject
+#' # modsem object is "est_lms" & output object is momoSamples
 #'
-#' mcObject <- sim_modsem(est_lms, S=5)
+#' momoSamples <- sim_modsem(est_lms, S=5)
 #'
 #'
 
@@ -150,14 +151,15 @@ sim_modsem <- function(object, S=5) {
 #' @param speed number of cores used in bootstrapping. slow: ncpus = 2; normal: ncpus = detectCores(logical=FALSE) - 2; fast: ncpus = detectCores() - 4
 #'
 #' @return bootstrapped parameters, estimated parameters and standardized parameters.
+#' @keywords internal
 #' @export
 #' @examples
 #'
 #' ## -- Example -- ##
 #'
-#' # modsem object is "est_lms" & output object is mcObject
+#' # modsem object is "est_lms" & output object is momoSamples
 #'
-#' mcObject <- boot_modsem(est_lms, B = 2, speed="normal")
+#' momoSamples <- boot_modsem(est_lms, B = 2, speed="normal")
 #'
 #'
 
@@ -240,14 +242,15 @@ boot_modsem <- function(object, B = 2, speed="normal") {
 #' @param S number of Monte Carlo simulation samples (in millions). For example, S=5 (default) generates 5,000,000 simulated samples.
 #'
 #' @return simulated parameters, estimated parameters and standardized parameters.
+#' @keywords internal
 #' @export
 #' @examples
 #'
 #' ## -- Example -- ##
 #'
-#' # lavaan object is "est_lavaan" & output object is mcObject
+#' # lavaan object is "est_lavaan" & output object is momoSamples
 #'
-#' mcObject <- sim_lavaan(est_lavaan, S=5)
+#' momoSamples <- sim_lavaan(est_lavaan, S=5)
 #'
 #'
 
@@ -304,14 +307,15 @@ sim_lavaan <- function(object, S=5) {
 #' @param speed number of cores used in bootstrapping. slow: ncpus = 2; normal: ncpus = detectCores(logical=FALSE) - 2; fast: ncpus = detectCores() - 4
 #'
 #' @return bootstrapped parameters, estimated parameters and standardized parameters.
+#' @keywords internal
 #' @export
 #' @examples
 #'
 #' ## -- Example -- ##
 #'
-#' # lavaan object is "est_lavaan" & output object is mcObject
+#' # lavaan object is "est_lavaan" & output object is momoSamples
 #'
-#' mcObject <- boot_lavaan(est_lavaan, B = 2, speed="normal")
+#' momoSamples <- boot_lavaan(est_lavaan, B = 2, speed="normal")
 #'
 #'
 
@@ -392,7 +396,7 @@ boot_lavaan <- function(object, B = 2, speed="normal") {
 #' \figure{Figure.pdf}{options: width=15cm}
 #' }
 #'
-#' @param mcmc.object momo.resample object (output from momo.resample).
+#' @param momo.samples momo.resample object (output from momo.resample).
 #' @param Z name of moderate Z.
 #' @param W name of moderator W.
 #' @param varZ parameter name of variance of moderator Z.
@@ -420,9 +424,9 @@ boot_lavaan <- function(object, B = 2, speed="normal") {
 #'
 #' ## -- Example -- ##
 #'
-#' # momo.resample object is mcObject & output momo.ci object is momoObject
+#' # momo.resample object is momoSamples & output momo.ci object is momoObject
 #'
-#' momoObject <- momo.ci(mcObject, a1="a1", a2="a2", a3="a3a", z1="z1", Z="Autonomy", varZ="varAut")
+#' momoObject <- momo.ci(momoSamples, a1="a1", a2="a2", a3="a3a", z1="z1", Z="Autonomy", varZ="varAut")
 #'
 #'
 #' # Change 2-Way Figure Title and/or Axis Labels Afterwards
@@ -440,7 +444,7 @@ boot_lavaan <- function(object, B = 2, speed="normal") {
 #'
 
 
-momo.ci <- function(mcmc.object,
+momo.ci <- function(momo.samples,
                     Z="NA", W="NA",
                     varZ="NA", varW="NA",
                     a1="NA", z1="NA", w1="NA", zw1="NA",
@@ -448,9 +452,9 @@ momo.ci <- function(mcmc.object,
                     a3="NA", z3="NA", w3="NA", zw3="NA",
                     a4="NA", z4="NA", w4="NA", zw4="NA") {
 
-  mcmc <- mcmc.object[[1]]
-  estcoeff <- mcmc.object[[2]]
-  stdyx.estcoeff <- mcmc.object[[3]]
+  mcmc <- momo.samples[[1]]
+  estcoeff <- momo.samples[[2]]
+  stdyx.estcoeff <- momo.samples[[3]]
   b.no <- nrow(mcmc)
 
   ## -- Number of Moderating Effects -- ##
@@ -1979,7 +1983,7 @@ momo.ci <- function(mcmc.object,
 #'
 #' Generate confidence intervals of a defined function from parameters in momo.resample object.
 #'
-#' @param object momo.resample object (output from momo.resample).
+#' @param momo.samples momo.resample object (output from momo.resample).
 #' @param Sfunction function of estimated parameters from momo.resample object.
 #'
 #' @return momo function parameter and confidence intervals.
@@ -1988,16 +1992,16 @@ momo.ci <- function(mcmc.object,
 #'
 #' ## -- Example -- ##
 #'
-#' # momo.resample object is "mcObject"
+#' # momo.resample object is "momoSamples"
 #'
-#' momo.fun(mcObject, Sfunction = "a1*a2")
+#' momo.fun(momoSamples, Sfunction = "a1*a2")
 #'
 
-momo.fun <- function(object, Sfunction="NULL") {
+momo.fun <- function(momo.samples, Sfunction="NULL") {
 
-  mcmc <- object[[1]]
+  mcmc <- momo.samples[[1]]
   b.no <- nrow(mcmc)
-  estcoeff <- object[[2]]
+  estcoeff <- momo.samples[[2]]
   cat("Simulated Defined Function Values", rep("\n", 2))
 
   # ==================================================================== #
@@ -2085,7 +2089,7 @@ momo.fun <- function(object, Sfunction="NULL") {
 #'
 #' Generate Johnson-Neyman Figure from momo.resample object with percentile confience intervals
 #'
-#' @param momoObject momo.resample object (output from momo.resample).
+#' @param momo.samples momo.resample object (output from momo.resample).
 #' @param min_z minimum values of moderator Z on the graph.
 #' @param max_z maximum values of moderator Z on the graph.
 #' @param detail detail of the Johnson-Neyman graph. The higher the number, the smoother the lines, but it will also take longer to generate.
@@ -2100,12 +2104,12 @@ momo.fun <- function(object, Sfunction="NULL") {
 #'
 #' ## -- Example -- ##
 #'
-#' # momoObject is momoObject & output momo.JNplot object is JN_figure
+#' # momo.samples is momoSamples & output momo.JNplot object is JN_figure
 #'
-#' JN_figure <- momo.JNplot(mcObject)
+#' JN_figure <- momo.JNplot(momoSamples)
 #'
 
-momo.JNplot <- function (momoObject, ci="bc",
+momo.JNplot <- function (momo.samples, ci="bc",
                          min_z = -3, max_z = 3, detail = 300,
                          lower.quantile = 0.025, upper.quantile = 0.975,
                          alpha = 0.2, sd.line = 2)
@@ -2115,39 +2119,39 @@ momo.JNplot <- function (momoObject, ci="bc",
   cat("Generating Johnson-Neyman Figure ... ", rep("\n", 2))
 
 
-  ## -- Get values from momoObject -- ##
-  a1 <- momoObject$a1
-  a2 <- momoObject$a2
-  a3 <- momoObject$a3
-  a4 <- momoObject$a4
-  z1 <- momoObject$z1
-  z2 <- momoObject$z2
-  z3 <- momoObject$z3
-  z4 <- momoObject$z4
-  w1 <- momoObject$w1
-  w2 <- momoObject$w2
-  w3 <- momoObject$w3
-  w4 <- momoObject$w4
+  ## -- Get values from momo.samples -- ##
+  a1 <- momo.samples$a1
+  a2 <- momo.samples$a2
+  a3 <- momo.samples$a3
+  a4 <- momo.samples$a4
+  z1 <- momo.samples$z1
+  z2 <- momo.samples$z2
+  z3 <- momo.samples$z3
+  z4 <- momo.samples$z4
+  w1 <- momo.samples$w1
+  w2 <- momo.samples$w2
+  w3 <- momo.samples$w3
+  w4 <- momo.samples$w4
 
-  sd_z <- momoObject$sd_z
+  sd_z <- momo.samples$sd_z
 
-  Sa1 <- momoObject$Sa1
-  Sa2 <- momoObject$Sa2
-  Sa3 <- momoObject$Sa3
-  Sa4 <- momoObject$Sa4
-  Sz1 <- momoObject$Sz1
-  Sz2 <- momoObject$Sz2
-  Sz3 <- momoObject$Sz3
-  Sz4 <- momoObject$Sz4
-  Sw1 <- momoObject$Sw1
-  Sw2 <- momoObject$Sw2
-  Sw3 <- momoObject$Sw3
-  Sw4 <- momoObject$Sw4
+  Sa1 <- momo.samples$Sa1
+  Sa2 <- momo.samples$Sa2
+  Sa3 <- momo.samples$Sa3
+  Sa4 <- momo.samples$Sa4
+  Sz1 <- momo.samples$Sz1
+  Sz2 <- momo.samples$Sz2
+  Sz3 <- momo.samples$Sz3
+  Sz4 <- momo.samples$Sz4
+  Sw1 <- momo.samples$Sw1
+  Sw2 <- momo.samples$Sw2
+  Sw3 <- momo.samples$Sw3
+  Sw4 <- momo.samples$Sw4
 
-  b.no <- momoObject$b.no
-  NoModz <- momoObject$NoModz
-  NoModw <- momoObject$NoModw
-  Z <- momoObject$Z
+  b.no <- momo.samples$b.no
+  NoModz <- momo.samples$NoModz
+  NoModw <- momo.samples$NoModw
+  Z <- momo.samples$Z
 
 
   ## -- Calculating Parameters -- ##
@@ -2280,9 +2284,9 @@ momo.JNplot <- function (momoObject, ci="bc",
 
 
 ## ===== Function Two_Way_Figure to Create 2-way Interaction Figure ===== ##
-#' Create Two-Way Figure 
+#' Create Two-Way Figure
 #'
-#' Generate 2-way figure from momo.resample object. 
+#' Generate 2-way figure from momo.resample object.
 #'
 #' @param estX.lo effect at the Lo level of the moderator.
 #' @param estX.hi effect at the Hi level of the moderator.
@@ -2294,11 +2298,11 @@ momo.JNplot <- function (momoObject, ci="bc",
 #'
 #' ## -- Example -- ##
 #'
-#' Two_Way_Figure(estX.lo=-.1314, estX.hi=-.1027, stdX=1.111) # Plot unstandardized Figure with Sub-Function
-#' p_USint <- p_int + 
+#' Two_Way_Figure(estX.lo=-.1314, estX.hi=-.1027, stdX=1.111)
+#' p_USint <- p_int +
 #'            ggplot2::ggtitle("Unstandardized Moderated-Mediating Effects") +
 #'            theme(plot.title = element_text(hjust = 0.5)) +
-#'            labs(x = "X-axis Label", y = "Mediating Effects of X on Y through M") 
+#'            labs(x = "X-axis Label", y = "Mediating Effects of X on Y through M")
 #' print(p_USint) # show p_USint
 #' ggplot2::ggsave("2-Way Unstandardized Interaction Figure.png", width = 22.86, height = 16.51, units = "cm")
 #' # Figure p_USint is saved as '2-Way Unstandardized Interaction Figure.png'
@@ -2344,9 +2348,9 @@ Two_Way_Figure <- function(estX.lo, estX.hi, stdX) {
 
 
 ## ===== Function Three_Way_Figure to Create 3-way Interaction Figure ===== ##
-#' Create Three-Way Figure 
+#' Create Three-Way Figure
 #'
-#' Generate 3-way figure from momo.resample object. 
+#' Generate 3-way figure from momo.resample object.
 #'
 #' @param Hi.Z_Hi.W effect at the Hi level of Z and the Hi level of W.
 #' @param Hi.Z_Lo.W effect at the Hi level of Z and the Lo level of W.
@@ -2360,11 +2364,11 @@ Two_Way_Figure <- function(estX.lo, estX.hi, stdX) {
 #'
 #' ## -- Example -- ##
 #'
-#' Three_Way_Figure(Hi.Z_Hi.W=-.0435, Hi.Z_Lo.W=-.0296, Lo.Z_Hi.W=-.0513, Lo.Z_Lo.W=.0320, stdX=1.50831) # Plot unstandardized Figure with Sub-Function
-#' p_USint3 <- p_int + 
+#' Three_Way_Figure(Hi.Z_Hi.W=-.0435, Hi.Z_Lo.W=-.0296, Lo.Z_Hi.W=-.0513, Lo.Z_Lo.W=.0320, stdX=1.50831)
+#' p_USint3 <- p_int +
 #'           ggplot2::ggtitle("Unstandardized Moderated-Mediating Effects") +
 #'           theme(plot.title = element_text(hjust = 0.5)) +
-#'           labs(x = "X-axis Label", y = "Mediating Effects of X on Y through M") 
+#'           labs(x = "X-axis Label", y = "Mediating Effects of X on Y through M")
 #' print(p_USint3) # show p_USint3
 #' ggplot2::ggsave("3-Way Unstandardized Interaction Figure.png", width = 22.86, height = 16.51, units = "cm")
 #' # Figure p_USint is saved as '3-Way Unstandardized Interaction Figure.png'
@@ -2428,9 +2432,9 @@ Three_Way_Figure <- function(Hi.Z_Hi.W, Hi.Z_Lo.W, Lo.Z_Hi.W, Lo.Z_Lo.W, stdX) {
 #' ## -- Example -- ##
 #'
 #' # mplus_output is "mplusresults.out" & moderator Z is "AUTO"
-#' # output sim_mplus object is mcObject
+#' # output sim_mplus object is momoSamples
 #'
-#' mcObject <- sim_mplus("mplusresults.out", S = 5)
+#' momoSamples <- sim_mplus("mplusresults.out", S = 5)
 #'
 
 sim_mplus <- function(mplus_output = "mplusresults.out", S=5) {
@@ -2521,9 +2525,9 @@ sim_mplus <- function(mplus_output = "mplusresults.out", S=5) {
 #'
 #' # mplus_output is "mplusresults.out"
 #' # boot.file is "boot_temp.txt"
-#' # output of read.boot_mplus object is mcObject
+#' # output of read.boot_mplus object is momoSamples
 #'
-#' mcObject <- read.boot_mplus("mplusresults.out", "boot_temp.txt")
+#' momoSamples <- read.boot_mplus("mplusresults.out", "boot_temp.txt")
 #'
 
 read.boot_mplus <- function(mplus_output, boot.file) {

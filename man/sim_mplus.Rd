@@ -22,8 +22,8 @@ Generate confidence intervals of moderated-mediating effects from mplus results 
 ## -- Example -- ##
 
 # mplus_output is "mplusresults.out" & moderator Z is "AUTO"
-# output sim_mplus object is mcObject
+# output sim_mplus object is momoSamples
 
-mcObject <- sim_mplus("mplusresults.out", S = 5)
+momoSamples <- sim_mplus("mplusresults.out", S = 5)
 
 }

@@ -23,9 +23,10 @@ Generate modsem parameters with labels using Bootstrapping.
 
 ## -- Example -- ##
 
-# modsem object is "est_lms" & output object is mcObject
+# modsem object is "est_lms" & output object is momoSamples
 
-mcObject <- boot_modsem(est_lms, B = 2, speed="normal")
+momoSamples <- boot_modsem(est_lms, B = 2, speed="normal")
 
 
 }
+\keyword{internal}

@@ -20,8 +20,8 @@ Read bootstrap parameter from Mplus bootstrapping
 
 # mplus_output is "mplusresults.out"
 # boot.file is "boot_temp.txt"
-# output of read.boot_mplus object is mcObject
+# output of read.boot_mplus object is momoSamples
 
-mcObject <- read.boot_mplus("mplusresults.out", "boot_temp.txt")
+momoSamples <- read.boot_mplus("mplusresults.out", "boot_temp.txt")
 
 }

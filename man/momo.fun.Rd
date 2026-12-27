@@ -4,10 +4,10 @@
 \alias{momo.fun}
 \title{Confidence Intervals of Defined Function}
 \usage{
-momo.fun(object, Sfunction = "NULL")
+momo.fun(momo.samples, Sfunction = "NULL")
 }
 \arguments{
-\item{object}{momo.resample object (output from momo.resample).}
+\item{momo.samples}{momo.resample object (output from momo.resample).}
 
 \item{Sfunction}{function of estimated parameters from momo.resample object.}
 }
@@ -21,8 +21,8 @@ Generate confidence intervals of a defined function from parameters in momo.resa
 
 ## -- Example -- ##
 
-# momo.resample object is "mcObject"
+# momo.resample object is "momoSamples"
 
-momo.fun(mcObject, Sfunction = "a1*a2")
+momo.fun(momoSamples, Sfunction = "a1*a2")
 
 }

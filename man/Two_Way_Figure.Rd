@@ -23,11 +23,11 @@ Generate 2-way figure from momo.resample object.
 
 ## -- Example -- ##
 
-Two_Way_Figure(estX.lo=-.1314, estX.hi=-.1027, stdX=1.111) # Plot unstandardized Figure with Sub-Function
-p_USint <- p_int + 
+Two_Way_Figure(estX.lo=-.1314, estX.hi=-.1027, stdX=1.111)
+p_USint <- p_int +
            ggplot2::ggtitle("Unstandardized Moderated-Mediating Effects") +
            theme(plot.title = element_text(hjust = 0.5)) +
-           labs(x = "X-axis Label", y = "Mediating Effects of X on Y through M") 
+           labs(x = "X-axis Label", y = "Mediating Effects of X on Y through M")
 print(p_USint) # show p_USint
 ggplot2::ggsave("2-Way Unstandardized Interaction Figure.png", width = 22.86, height = 16.51, units = "cm")
 # Figure p_USint is saved as '2-Way Unstandardized Interaction Figure.png'
